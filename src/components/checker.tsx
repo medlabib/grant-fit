@@ -212,6 +212,8 @@ function AgentHandoff({ report }: { report: Report }) {
   );
 }
 
+const assetBase = import.meta.env.BASE_URL;
+
 export function Checker() {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
@@ -261,7 +263,15 @@ export function Checker() {
       </a>
       <header className="bg-band text-band-fg">
         <div className="inset-safe mx-auto w-full max-w-3xl py-8 sm:py-12">
-          <h1 className="text-5xl font-medium leading-none tracking-tight sm:text-6xl">Grant fit</h1>
+          <h1>
+            <img
+              src={`${assetBase}logo-on-dark.svg`}
+              alt="Grant fit"
+              width={254}
+              height={64}
+              className="h-16 w-auto sm:h-20"
+            />
+          </h1>
           <p className="mt-4 max-w-xl text-xl text-band-fg">Which free AI plans a GitHub account can get.</p>
           <form onSubmit={onSubmit} aria-busy={pending} className="mt-6 flex flex-col gap-2 sm:flex-row">
             <label className="sr-only" htmlFor="username">
