@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Shell } from "@/components/shell";
 import { NameTape, ShelfIndex } from "@/components/shelves";
+import { ProgramPicks, TOP_FIVE, type PickId } from "@/components/picks";
 import { loadReport } from "@/lib/grants/check";
 import { SCORED_TOTAL } from "@/lib/grants/catalog";
 import { buildAgentPrompt } from "@/lib/grants/prompt";
-import type { Bar, ProgramResult, Report, Verdict } from "@/lib/grants/types";
+import type { Bar, Facts, ProgramResult, Report, Verdict } from "@/lib/grants/types";
 
 const GROUPS: { verdict: Verdict; title: string; hint: string }[] = [
   {
@@ -72,6 +73,123 @@ function verdictLabel(verdict: Verdict): string {
   return "Unlikely";
 }
 
+function fillOf(value: number, cap: number): number {
+  if (value <= 0) return 0;
+  return Math.max(8, Math.min(100, Math.round((Math.log10(value + 1) / Math.log10(cap + 1)) * 100)));
+}
+
+function visiblePrograms(report: Report, pick: string[] | null): ProgramResult[] {
+  if (pick == null) return report.programs;
+  const chosen = new Set(pick);
+  return report.programs.filter((item) => chosen.has(item.id));
+}
+
+function Completion({ bars }: { bars: Bar[] }) {
+  const met = bars.filter((item) => item.status === "met").length;
+  const unknown = bars.filter((item) => item.status === "unknown").length;
+  return (
+    <div className="complete">
+      <p>
+        {met} of {bars.length} met{unknown > 0 ? ` · ${unknown} unknown` : ""}
+      </p>
+      <div className="complete-track" aria-hidden="true">
+        {bars.map((item) => (
+          <i key={item.label} data-status={item.status} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ProfileRail({ facts }: { facts: Facts }) {
+  const prs = facts.externalMerged12;
+  const cells = [
+    ["Years", facts.accountYears.toFixed(1), fillOf(facts.accountYears, 12)],
+    ["Repos", COUNT.format(facts.ownCount), fillOf(facts.ownCount, 80)],
+    ["Stars", COUNT.format(facts.maxStars), fillOf(facts.maxStars, 20000)],
+    ["PRs", prs == null ? "—" : COUNT.format(prs), prs == null ? 0 : fillOf(prs, 80)],
+  ] as const;
+  return (
+    <dl className="rail">
+      {cells.map(([label, value, fill]) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+          <div className="filament" aria-hidden="true">
+            <span style={{ width: `${fill}%` }} />
+          </div>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function ShareIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M12 4.5v9M8.2 7.8 12 4l3.8 3.8M6 13.5v5h12v-5"
+      />
+    </svg>
+  );
+}
+
+async function shareImage(report: Report, line: string) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1200;
+  canvas.height = 630;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  ctx.fillStyle = "#14110e";
+  ctx.fillRect(0, 0, 1200, 630);
+  ctx.fillStyle = "#d9230f";
+  ctx.font = "italic 34px Fraunces, serif";
+  ctx.fillText("Updated daily with Grok", 72, 92);
+  ctx.fillStyle = "#f6f1e8";
+  ctx.font = "italic 76px Fraunces, serif";
+  ctx.fillText(`@${report.facts.login}`, 72, 200);
+  ctx.fillStyle = "#d5cbbd";
+  ctx.font = "32px Outfit, sans-serif";
+  const words = line.replace(/\.$/, "").split(" ");
+  let row = "";
+  let y = 280;
+  for (const word of words) {
+    const next = row ? `${row} ${word}` : word;
+    if (ctx.measureText(next).width > 980) {
+      ctx.fillText(row, 72, y);
+      row = word;
+      y += 46;
+    } else {
+      row = next;
+    }
+  }
+  if (row) ctx.fillText(row, 72, y);
+  ctx.fillStyle = "#d9230f";
+  ctx.fillRect(72, 540, 84, 10);
+  ctx.fillStyle = "#cbbba6";
+  ctx.font = "24px Outfit, sans-serif";
+  ctx.fillText("medlabib.github.io/grant-fit", 180, 552);
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
+  if (!blob) return;
+  const file = new File([blob], `grant-fit-${report.facts.login}.png`, { type: "image/png" });
+  const payload = { files: [file], title: "Grant fit", text: line };
+  if (navigator.canShare?.(payload)) {
+    await navigator.share(payload);
+    return;
+  }
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = file.name;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
 function ProgramCard({ program }: { program: ProgramResult }) {
   const open = program.verdict === "likely" || program.verdict === "possible";
   return (
@@ -81,6 +199,7 @@ function ProgramCard({ program }: { program: ProgramResult }) {
       </div>
       <div className="ticket-body">
         <h3>{program.name}</h3>
+        <Completion bars={program.bars} />
         <p className="ticket-kicker">{program.provider}</p>
         <p>{program.what}</p>
         <p className="ticket-why">{program.why}</p>
@@ -178,6 +297,7 @@ export function Checker() {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const [report, setReport] = useState<Report | null>(null);
+  const [pick, setPick] = useState<string[] | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const answerRef = useRef<HTMLHeadingElement>(null);
   const errorRef = useRef<HTMLParagraphElement>(null);
@@ -250,6 +370,17 @@ export function Checker() {
             {pending ? "Checking…" : "Check"}
           </button>
         </form>
+        <ProgramPicks
+          all={pick == null}
+          selected={pick ?? TOP_FIVE.map((item) => item.id)}
+          onAll={() => setPick(null)}
+          onToggle={(id: PickId) =>
+            setPick((current) => {
+              const base = current ?? TOP_FIVE.map((item) => item.id);
+              return base.includes(id) ? base.filter((item) => item !== id) : [...base, id];
+            })
+          }
+        />
         {error ? (
           <p ref={errorRef} tabIndex={-1} className="poster-note" role="alert">
             {error}
@@ -283,10 +414,26 @@ export function Checker() {
 
         {facts && report ? (
           <div className="flex flex-col gap-8">
+            {(() => {
+              const programs = visiblePrograms(report, pick);
+              const view = { ...report, programs };
+              const line = programs.length === 0 ? "Pick at least one, or check all." : answerLine(view);
+              return (
+                <>
             <div>
-              <h2 ref={answerRef} tabIndex={-1} className="answer">
-                {answerLine(report)}
-              </h2>
+              <div className="answer-row">
+                <h2 ref={answerRef} tabIndex={-1} className="answer">
+                  {line}
+                </h2>
+                <button
+                  type="button"
+                  className="share"
+                  aria-label="Share as an image"
+                  onClick={() => void shareImage(view, line)}
+                >
+                  <ShareIcon />
+                </button>
+              </div>
               <p className="mt-2 text-sm text-muted">
                 Checked {CHECKED.format(new Date(report.checkedAt))}. A fit is not an approval.
               </p>
@@ -307,22 +454,7 @@ export function Checker() {
                   {facts.bio ? <p className="mt-2 text-muted">{facts.bio}</p> : null}
                 </div>
               </div>
-              <dl className="receipt">
-                {[
-                  ["Account", `${facts.accountYears.toFixed(1)} years`],
-                  ["Owned repos", COUNT.format(facts.ownCount)],
-                  ["Max stars", COUNT.format(facts.maxStars)],
-                  [
-                    "External PRs",
-                    facts.externalMerged12 == null ? "Unknown" : COUNT.format(facts.externalMerged12),
-                  ],
-                ].map(([label, value]) => (
-                  <div key={label}>
-                    <dt className="text-sm text-subtle">{label}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
+              <ProfileRail facts={facts} />
               {cite ? (
                 <p className="mt-3 text-sm text-muted">
                   Repo this check would cite:{" "}
@@ -347,7 +479,7 @@ export function Checker() {
               ) : null}
               {facts.externalPrs.length > 0 ? (
                 <ul className="mt-4 flex flex-col gap-3">
-                  {facts.externalPrs.slice(0, 4).map((pr) => (
+                  {facts.externalPrs.slice(0, 2).map((pr) => (
                     <li key={pr.url} className="text-sm">
                       <a
                         href={pr.url}
@@ -363,7 +495,7 @@ export function Checker() {
             </section>
 
             {GROUPS.map((group) => {
-              const items = report.programs.filter((item) => item.verdict === group.verdict);
+              const items = programs.filter((item) => item.verdict === group.verdict);
               if (items.length === 0) return null;
               return (
                 <section key={group.verdict} className="stack">
@@ -381,7 +513,10 @@ export function Checker() {
               );
             })}
 
-            <AgentHandoff report={report} />
+            <AgentHandoff report={view} />
+                </>
+              );
+            })()}
           </div>
         ) : null}
       </main>
