@@ -58,3 +58,5 @@ A push to `main` runs the Pages workflow and publishes [medlabib.github.io/grant
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+Built with [Grok](https://grok.com/).

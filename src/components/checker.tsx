@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Shell } from "@/components/shell";
 import { NameTape, ShelfIndex } from "@/components/shelves";
-import { ProgramPicks, TOP_FIVE, type PickId } from "@/components/picks";
+import { ProgramPicks, type PickId } from "@/components/picks";
 import { loadReport } from "@/lib/grants/check";
 import { SCORED_TOTAL } from "@/lib/grants/catalog";
 import { buildAgentPrompt } from "@/lib/grants/prompt";
@@ -372,12 +372,12 @@ export function Checker() {
         </form>
         <ProgramPicks
           all={pick == null}
-          selected={pick ?? TOP_FIVE.map((item) => item.id)}
+          selected={pick ?? []}
           onAll={() => setPick(null)}
           onToggle={(id: PickId) =>
             setPick((current) => {
-              const base = current ?? TOP_FIVE.map((item) => item.id);
-              return base.includes(id) ? base.filter((item) => item !== id) : [...base, id];
+              if (current == null) return [id];
+              return current.includes(id) ? current.filter((item) => item !== id) : [...current, id];
             })
           }
         />

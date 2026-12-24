@@ -1,12 +1,19 @@
-export const TOP_FIVE = [
+export const TOP_PICKS = [
   { id: "claude", name: "Claude" },
   { id: "codex", name: "Codex" },
   { id: "copilot", name: "Copilot" },
   { id: "exa", name: "Exa" },
-  { id: "kilo", name: "Kilo" },
 ] as const;
 
-export type PickId = (typeof TOP_FIVE)[number]["id"];
+export type PickId = (typeof TOP_PICKS)[number]["id"];
+
+function AllMark() {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path fill="currentColor" d="M5 5h9v9H5zm13 0h9v9h-9zM5 18h9v9H5zm13 0h9v9h-9z" />
+    </svg>
+  );
+}
 
 function ClaudeMark() {
   return (
@@ -38,7 +45,7 @@ function CopilotMark() {
   return (
     <svg viewBox="0 0 32 32" aria-hidden="true">
       <path fill="currentColor" d="M7 18.5 16 7l9 11.5h-5.2L16 13.2 12.2 18.5Z" />
-      <path fill="currentColor" d="M9 22h14v2.4H9z" opacity="0.85" />
+      <path fill="currentColor" d="M9 22h14v2.4H9z" />
     </svg>
   );
 }
@@ -52,21 +59,21 @@ function ExaMark() {
   );
 }
 
-function KiloMark() {
-  return (
-    <svg viewBox="0 0 32 32" aria-hidden="true">
-      <path fill="currentColor" d="M8 6h3.2v8.2L20.8 6H25L15.2 16 25 26h-4.2l-9.6-8.4V26H8Z" />
-    </svg>
-  );
-}
-
 const MARKS = {
   claude: ClaudeMark,
   codex: CodexMark,
   copilot: CopilotMark,
   exa: ExaMark,
-  kilo: KiloMark,
 } as const;
+
+function choiceLine(all: boolean, selected: readonly string[]): string {
+  if (all) return "Checking every plan";
+  const names = TOP_PICKS.filter((item) => selected.includes(item.id)).map((item) => item.name);
+  if (names.length === 0) return "Nothing selected. Pick one, or All.";
+  if (names.length === 1) return `Checking ${names[0]} only`;
+  const last = names[names.length - 1];
+  return `Checking ${names.slice(0, -1).join(", ")} and ${last}`;
+}
 
 export function ProgramPicks({
   all,
@@ -80,27 +87,30 @@ export function ProgramPicks({
   onToggle: (id: PickId) => void;
 }) {
   return (
-    <div className="ruler" role="group" aria-label="What to check">
-      <button type="button" className="notch notch-all" aria-pressed={all} onClick={onAll}>
-        <span>All</span>
-      </button>
-      {TOP_FIVE.map((item) => {
-        const Mark = MARKS[item.id];
-        const on = all || selected.includes(item.id);
-        return (
-          <button
-            key={item.id}
-            type="button"
-            className="notch"
-            aria-pressed={on}
-            aria-label={item.name}
-            onClick={() => onToggle(item.id)}
-          >
-            <Mark />
-            <span>{item.name}</span>
-          </button>
-        );
-      })}
+    <div className="pick">
+      <div className="ruler" role="group" aria-label="What to check">
+        <button type="button" className="notch" aria-pressed={all} onClick={onAll}>
+          <AllMark />
+          <span>All</span>
+        </button>
+        {TOP_PICKS.map((item) => {
+          const Mark = MARKS[item.id];
+          const on = !all && selected.includes(item.id);
+          return (
+            <button
+              key={item.id}
+              type="button"
+              className="notch"
+              aria-pressed={on}
+              onClick={() => onToggle(item.id)}
+            >
+              <Mark />
+              <span>{item.name}</span>
+            </button>
+          );
+        })}
+      </div>
+      <p className="pick-line">{choiceLine(all, selected)}</p>
     </div>
   );
 }
