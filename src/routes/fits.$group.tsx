@@ -24,6 +24,9 @@ function GroupPage() {
   return (
     <Shell>
       <section className="poster inset-safe">
+        <p className="poster-ghost" aria-hidden="true">
+          fit
+        </p>
         <p className="poster-kicker">
           <Link to="/fits">Directory</Link>
         </p>

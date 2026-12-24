@@ -33,7 +33,7 @@ The browser calls the public GitHub API with no token. Unauthenticated calls sha
 
 It can see account age, repositories you own, licenses, stars, recent pushes, pull requests you wrote that were merged into other people’s repositories in the last 12 months, and a sample of contributors on your most-starred repositories. It cannot see npm or PyPI downloads, dependent repositories, foundation roles, or whether Codex is already in CI. Those stay unknown. If a contributor request fails, that bar stays unknown instead of turning into a zero.
 
-The rules were read on 24 Dec 2026. Vendors change them. If you fix a bar, say where you read it.
+Vendors change the rules. If you fix a bar, say where you read it.
 
 ## GitHub Pages
 

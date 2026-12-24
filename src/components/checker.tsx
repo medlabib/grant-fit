@@ -260,7 +260,7 @@ export function Checker() {
       </section>
       <NameTape />
 
-      <main id="result" className="sheet inset-safe">
+      <main id="result" className={pending ? "sheet inset-safe is-printing" : "sheet inset-safe"}>
         {pending ? (
           <p className="text-muted" role="status">
             Reading public repositories, licenses, and merged pull requests…
@@ -271,7 +271,7 @@ export function Checker() {
           <section>
             <h2 className="font-display text-3xl font-medium">The shelves</h2>
             <p className="mt-2 max-w-xl text-muted">
-              Rules as of 24 Dec 2026. Downloads, dependents, and foundation roles are not on the public profile.
+              Downloads, dependents, and foundation roles are not on the public profile.
             </p>
             <div className="mt-4">
               <ShelfIndex />

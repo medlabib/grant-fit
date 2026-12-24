@@ -20,6 +20,9 @@ function Directory() {
   return (
     <Shell>
       <section className="poster inset-safe">
+        <p className="poster-ghost" aria-hidden="true">
+          fit
+        </p>
         <p className="poster-kicker">Directory</p>
         <h1>More than the check can prove.</h1>
         <p className="poster-copy">
