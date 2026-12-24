@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://medlabib.github.io/grant-fit/</loc>
-  </url>
+  <url><loc>https://medlabib.github.io/grant-fit/</loc></url>
+  <url><loc>https://medlabib.github.io/grant-fit/fits</loc></url>
+  <url><loc>https://medlabib.github.io/grant-fit/fits/seats</loc></url>
+  <url><loc>https://medlabib.github.io/grant-fit/fits/review</loc></url>
+  <url><loc>https://medlabib.github.io/grant-fit/fits/project</loc></url>
+  <url><loc>https://medlabib.github.io/grant-fit/fits/anyone</loc></url>
+  <url><loc>https://medlabib.github.io/grant-fit/fits/floor</loc></url>
 </urlset>

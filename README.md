@@ -6,11 +6,9 @@ Put in a GitHub username, or paste a profile link. The page reads the public pro
 
 ## Programs
 
-- Claude for Open Source
-- Codex for Open Source, and the Codex Open Source Fund
-- GitHub Copilot Pro
-- Exa, Kilo, Qoder, and Gitar
-- CodeRabbit, Pullfrog, SonarQube Cloud, and Copilot Free, which need no application
+The check scores a plan only when the published bar is visible on a public GitHub profile. That set is Claude, Codex and the Codex fund, Copilot Pro, Exa, Kilo, Qoder, Gitar, JetBrains, 1Password, Sentry, BrowserStack, CodeRabbit, Pullfrog, SonarQube Cloud, Copilot Free, and GitHub Actions on a public repository.
+
+The directory lists more, including free tiers and paused programs, and it refuses to invent a verdict for those.
 
 You can copy a prompt for Gemini, Grok, Claude, or ChatGPT. It asks that agent to track the forms. This site does not send them.
 

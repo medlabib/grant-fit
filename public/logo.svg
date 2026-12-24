@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Grant fit">
-  <rect width="64" height="64" rx="18" fill="#1c1d19"/>
-  <path fill="#f4f6f2" fill-rule="evenodd" d="M32 12a20 20 0 1 0 .01 0zM32 20a12 12 0 1 1-.01 0z"/>
-  <path fill="#1c1d19" d="M33 27.5h22v10H33z"/>
-  <rect x="30" y="28.5" width="16" height="8" rx="4" fill="#1e6b45"/>
+  <rect width="64" height="64" rx="18" fill="#14110e"/>
+  <path fill="#f6f1e8" fill-rule="evenodd" d="M32 12a20 20 0 1 0 .01 0zM32 20a12 12 0 1 1-.01 0z"/>
+  <path fill="#14110e" d="M33 27.5h22v10H33z"/>
+  <rect x="30" y="28.5" width="16" height="8" rx="4" fill="#d9230f"/>
 </svg>

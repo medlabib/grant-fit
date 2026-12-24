@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Shell } from "@/components/shell";
+import { NameTape, ShelfIndex } from "@/components/shelves";
 import { loadReport } from "@/lib/grants/check";
+import { SCORED_TOTAL } from "@/lib/grants/catalog";
 import { buildAgentPrompt } from "@/lib/grants/prompt";
 import type { Bar, ProgramResult, Report, Verdict } from "@/lib/grants/types";
 
@@ -25,28 +28,6 @@ const GROUPS: { verdict: Verdict; title: string; hint: string }[] = [
     hint: "The public profile misses the bar.",
   },
 ];
-
-const OFFERS: [string, string][] = [
-  ["Claude for Open Source", "6 months of Ultra, if a published maintainer route is visible"],
-  ["Codex for Open Source", "6 months of ChatGPT Pro, for a widely used project"],
-  ["Codex Open Source Fund", "API credits for the project, not a personal seat"],
-  ["GitHub Copilot Pro", "Ongoing, if GitHub already treats the repo as popular. The cutoff is not published"],
-  ["Exa", "No star minimum. An OSI license is required"],
-  ["Kilo", "A permissive license. They set the tier"],
-  ["Qoder", "1 month of Ultra, with a write-in if you miss the numbers"],
-  ["Gitar", "PR review for an OSI repository. Acceptance is not automatic"],
-  ["CodeRabbit", "AI review on a public repository. No form"],
-  ["Pullfrog", "Free for a personal account. You bring the model"],
-  ["SonarQube Cloud", "Analysis on a public repository. No form"],
-  ["Copilot Free", "A small allowance for any individual account"],
-];
-
-const VERDICT_CLASS: Record<Verdict, string> = {
-  likely: "bg-ok-bg text-ok",
-  possible: "bg-mid-bg text-mid",
-  unlikely: "bg-no-bg text-no",
-  ready: "bg-info-bg text-info",
-};
 
 const STATUS_MARK: Record<Bar["status"], string> = {
   met: "Met",
@@ -84,56 +65,44 @@ function answerLine(report: Report): string {
   return `${parts.join(". ")}.`;
 }
 
-function Pill({ verdict }: { verdict: Verdict }) {
-  const label =
-    verdict === "likely"
-      ? "Likely"
-      : verdict === "possible"
-        ? "Possible"
-        : verdict === "ready"
-          ? "Ready"
-          : "Unlikely";
-  return (
-    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-sm font-medium ${VERDICT_CLASS[verdict]}`}>
-      {label}
-    </span>
-  );
+function verdictLabel(verdict: Verdict): string {
+  if (verdict === "likely") return "Likely";
+  if (verdict === "possible") return "Possible";
+  if (verdict === "ready") return "Ready";
+  return "Unlikely";
 }
 
 function ProgramCard({ program }: { program: ProgramResult }) {
   const open = program.verdict === "likely" || program.verdict === "possible";
   return (
-    <article className="border-t border-line py-5">
-      <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h3 className="font-display text-2xl font-medium text-fg">{program.name}</h3>
-        <Pill verdict={program.verdict} />
+    <article className="ticket" data-verdict={program.verdict}>
+      <div className="ticket-stub">
+        <span>{verdictLabel(program.verdict)}</span>
       </div>
-      <p className="mt-1 text-sm text-muted">{program.provider}</p>
-      <p className="mt-3 max-w-2xl text-fg">{program.what}</p>
-      <p className="mt-2 max-w-2xl text-muted">{program.why}</p>
-      <details className="mt-3" open={open}>
-        <summary className="text-sm font-medium text-fg">How this was scored</summary>
-        <ul className="mt-2">
-          {program.bars.map((item) => (
-            <li key={item.label} className="border-t border-line py-2 text-sm">
-              <div className="flex items-baseline justify-between gap-3">
-                <p className="font-medium text-fg">{item.label}</p>
-                <p className="w-16 shrink-0 text-right font-medium text-fg">{STATUS_MARK[item.status]}</p>
-              </div>
-              <p className="text-muted">{item.yours}</p>
-              <p className="text-subtle">Needs {item.needs}</p>
-            </li>
-          ))}
-        </ul>
-      </details>
-      <a
-        href={program.applyUrl}
-        target="_blank"
-        rel="noreferrer"
-        className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-pine underline decoration-pine/30 underline-offset-4 hover:decoration-pine"
-      >
-        {program.applyLabel}
-      </a>
+      <div className="ticket-body">
+        <h3>{program.name}</h3>
+        <p className="ticket-kicker">{program.provider}</p>
+        <p>{program.what}</p>
+        <p className="ticket-why">{program.why}</p>
+        <details open={open}>
+          <summary>How this was scored</summary>
+          <ul className="bars">
+            {program.bars.map((item) => (
+              <li key={item.label}>
+                <div className="flex items-baseline justify-between gap-3">
+                  <p className="font-medium">{item.label}</p>
+                  <p className="w-16 shrink-0 text-right font-medium">{STATUS_MARK[item.status]}</p>
+                </div>
+                <p className="ticket-why">{item.yours}</p>
+                <p className="text-sm text-subtle">Needs {item.needs}</p>
+              </li>
+            ))}
+          </ul>
+        </details>
+        <a href={program.applyUrl} target="_blank" rel="noreferrer" className="ticket-link">
+          {program.applyLabel}
+        </a>
+      </div>
     </article>
   );
 }
@@ -205,8 +174,6 @@ function AgentHandoff({ report }: { report: Report }) {
   );
 }
 
-const assetBase = import.meta.env.BASE_URL;
-
 export function Checker() {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
@@ -247,26 +214,20 @@ export function Checker() {
   const cite = facts?.osiRepos[0];
 
   return (
-    <>
+    <Shell>
       <a
         href="#result"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:bg-surface focus:px-3 focus:py-2"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-30 focus:bg-surface focus:px-3 focus:py-2"
       >
         Skip to result
       </a>
-      <header className="inset-safe mx-auto w-full max-w-2xl pb-2 pt-8 sm:pt-14">
-        <div className="flex items-center gap-3">
-          <img src={`${assetBase}logo.svg`} alt="" width={36} height={36} className="size-9" />
-          <p className="font-display text-lg font-medium tracking-tight">Grant fit</p>
-        </div>
-        <h1 className="mt-8 max-w-xl font-display text-5xl font-medium leading-[0.95] sm:text-6xl">
-          Which free AI plans a GitHub account can get.
-        </h1>
-        <form
-          onSubmit={onSubmit}
-          aria-busy={pending}
-          className="mt-8 flex flex-col gap-2 sm:flex-row sm:items-center sm:rounded-lg sm:bg-surface sm:p-1.5 sm:ring-1 sm:ring-line"
-        >
+      <section className="poster inset-safe">
+        <p className="poster-ghost" aria-hidden="true">
+          fit
+        </p>
+        <p className="poster-kicker">A public-profile check</p>
+        <h1>Which free plans fit this account.</h1>
+        <form onSubmit={onSubmit} aria-busy={pending} className="poster-form">
           <label className="sr-only" htmlFor="username">
             GitHub username
           </label>
@@ -282,33 +243,24 @@ export function Checker() {
             spellCheck={false}
             enterKeyHint="search"
             placeholder="octocat or github.com/…"
-            className="h-12 w-full rounded-md bg-surface px-4 text-fg ring-1 ring-line sm:h-11 sm:bg-transparent sm:ring-0"
           />
-          <button
-            type="submit"
-            disabled={pending}
-            className="inline-flex h-12 items-center justify-center rounded-md bg-pine px-5 text-sm font-medium text-on-pine hover:bg-pine-hover disabled:opacity-50 sm:h-11"
-          >
+          <button type="submit" disabled={pending}>
             {pending ? "Checking…" : "Check"}
           </button>
         </form>
         {error ? (
-          <p
-            ref={errorRef}
-            tabIndex={-1}
-            className="mt-3 rounded-md bg-no-bg px-3 py-3 text-sm text-no outline-none"
-            role="alert"
-          >
+          <p ref={errorRef} tabIndex={-1} className="poster-note" role="alert">
             {error}
           </p>
         ) : (
-          <p className="mt-4 max-w-xl text-sm text-muted">
-            Rules as of 24 Dec 2026. A fit is not an approval. Downloads, dependents, and foundation roles are not on the public profile.
+          <p className="poster-note">
+            {SCORED_TOTAL} plans are scored from the public profile. A fit is not an approval. The other shelves are real offers this check will not guess.
           </p>
         )}
-      </header>
+      </section>
+      <NameTape />
 
-      <main id="result" className="inset-safe mx-auto w-full max-w-2xl py-10">
+      <main id="result" className="sheet inset-safe">
         {pending ? (
           <p className="text-muted" role="status">
             Reading public repositories, licenses, and merged pull requests…
@@ -317,22 +269,20 @@ export function Checker() {
 
         {!report && !pending ? (
           <section>
-            <h2 className="font-display text-3xl font-medium">What gets scored</h2>
-            <dl className="mt-6 flex flex-col gap-5">
-              {OFFERS.map(([title, line]) => (
-                <div key={title} className="grid gap-1 sm:grid-cols-[14rem_1fr] sm:gap-6">
-                  <dt className="font-display text-lg font-medium text-fg">{title}</dt>
-                  <dd className="text-muted">{line}</dd>
-                </div>
-              ))}
-            </dl>
+            <h2 className="font-display text-3xl font-medium">The shelves</h2>
+            <p className="mt-2 max-w-xl text-muted">
+              Rules as of 24 Dec 2026. Downloads, dependents, and foundation roles are not on the public profile.
+            </p>
+            <div className="mt-4">
+              <ShelfIndex />
+            </div>
           </section>
         ) : null}
 
         {facts && report ? (
           <div className="flex flex-col gap-8">
             <div>
-              <h2 ref={answerRef} tabIndex={-1} className="font-display text-3xl font-medium text-fg">
+              <h2 ref={answerRef} tabIndex={-1} className="answer">
                 {answerLine(report)}
               </h2>
               <p className="mt-2 text-sm text-muted">
@@ -341,21 +291,21 @@ export function Checker() {
             </div>
 
             <section>
-              <div className="flex items-start gap-4">
-                <img src={facts.avatarUrl} alt="" width={56} height={56} className="size-14 rounded-full" />
+              <div className="who">
+                <img src={facts.avatarUrl} alt="" width={56} height={56} />
                 <div className="min-w-0">
-                  <h3 className="font-display text-2xl font-medium">
-                    <a href={facts.htmlUrl} className="underline decoration-line underline-offset-4 hover:decoration-fg">
+                  <h3>
+                    <a href={facts.htmlUrl} className="underline decoration-line underline-offset-4">
                       {facts.name ?? facts.login}
                     </a>
                   </h3>
                   <p className="text-sm text-muted" translate="no">
                     @{facts.login}
                   </p>
-                  {facts.bio ? <p className="mt-2 break-words text-muted">{facts.bio}</p> : null}
+                  {facts.bio ? <p className="mt-2 text-muted">{facts.bio}</p> : null}
                 </div>
               </div>
-              <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-4">
+              <dl className="receipt">
                 {[
                   ["Account", `${facts.accountYears.toFixed(1)} years`],
                   ["Owned repos", COUNT.format(facts.ownCount)],
@@ -367,7 +317,7 @@ export function Checker() {
                 ].map(([label, value]) => (
                   <div key={label}>
                     <dt className="text-sm text-subtle">{label}</dt>
-                    <dd className="mt-1 font-display text-2xl font-medium text-fg tabular-nums">{value}</dd>
+                    <dd>{value}</dd>
                   </div>
                 ))}
               </dl>
@@ -414,7 +364,7 @@ export function Checker() {
               const items = report.programs.filter((item) => item.verdict === group.verdict);
               if (items.length === 0) return null;
               return (
-                <section key={group.verdict} className="flex flex-col gap-3">
+                <section key={group.verdict} className="stack">
                   <div>
                     <h2 className="font-display text-3xl font-medium">
                       {group.title}
@@ -433,15 +383,6 @@ export function Checker() {
           </div>
         ) : null}
       </main>
-      <footer className="inset-safe mx-auto w-full max-w-2xl pb-12 text-sm text-subtle">
-        <p>
-          The check runs in your browser against the public GitHub API.{" "}
-          <a href="https://github.com/medlabib/grant-fit" className="text-fg underline decoration-line underline-offset-4">
-            Source
-          </a>
-          .
-        </p>
-      </footer>
-    </>
+    </Shell>
   );
 }

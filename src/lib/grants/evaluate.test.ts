@@ -106,6 +106,9 @@ describe("evaluate", () => {
     assert.equal(byId(report, "claude").verdict, "unlikely");
     assert.equal(byId(report, "coderabbit").verdict, "unlikely");
     assert.equal(byId(report, "copilot-free").verdict, "ready");
+    assert.equal(byId(report, "actions").verdict, "unlikely");
+    assert.equal(byId(report, "jetbrains").verdict, "unlikely");
+    assert.equal(byId(report, "1password").verdict, "unlikely");
   });
 
   it("treats a maintained MIT repo as meeting Exa and Kilo", () => {
@@ -119,6 +122,11 @@ describe("evaluate", () => {
     });
     assert.equal(byId(report, "exa").verdict, "likely");
     assert.equal(byId(report, "kilo").verdict, "likely");
+    assert.equal(byId(report, "jetbrains").verdict, "possible");
+    assert.equal(byId(report, "1password").verdict, "possible");
+    assert.equal(byId(report, "sentry").verdict, "possible");
+    assert.equal(byId(report, "browserstack").verdict, "possible");
+    assert.equal(byId(report, "actions").verdict, "ready");
     assert.match(byId(report, "exa").why, /tool/);
   });
 

@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as FitsIndexRouteImport } from './routes/fits.index'
+import { Route as FitsGroupRouteImport } from './routes/fits.$group'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FitsIndexRoute = FitsIndexRouteImport.update({
+  id: '/fits/',
+  path: '/fits/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FitsGroupRoute = FitsGroupRouteImport.update({
+  id: '/fits/$group',
+  path: '/fits/$group',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/fits/$group': typeof FitsGroupRoute
+  '/fits/': typeof FitsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/fits/$group': typeof FitsGroupRoute
+  '/fits': typeof FitsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/fits/$group': typeof FitsGroupRoute
+  '/fits/': typeof FitsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/fits/$group' | '/fits/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/fits/$group' | '/fits'
+  id: '__root__' | '/' | '/fits/$group' | '/fits/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FitsGroupRoute: typeof FitsGroupRoute
+  FitsIndexRoute: typeof FitsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/fits/': {
+      id: '/fits/'
+      path: '/fits'
+      fullPath: '/fits/'
+      preLoaderRoute: typeof FitsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fits/$group': {
+      id: '/fits/$group'
+      path: '/fits/$group'
+      fullPath: '/fits/$group'
+      preLoaderRoute: typeof FitsGroupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FitsGroupRoute: FitsGroupRoute,
+  FitsIndexRoute: FitsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

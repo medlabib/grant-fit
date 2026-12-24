@@ -413,6 +413,18 @@ export function evaluate(facts: Facts): ProgramResult[] {
         : "You need a public repository to import.",
       hasOwn,
     ),
+    ready(
+      "actions",
+      "GitHub Actions",
+      "GitHub",
+      "Standard GitHub-hosted runners in public repositories stay free and do not spend the private-minute quota.",
+      "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+      "Billing note",
+      hasOwn
+        ? "You own a public repository. Standard hosted runners there do not reduce included compute."
+        : "You need a public repository. Private minutes are a separate quota.",
+      hasOwn,
+    ),
     {
       id: "copilot-free",
       name: "GitHub Copilot Free",
@@ -427,5 +439,73 @@ export function evaluate(facts: Facts): ProgramResult[] {
     },
   ];
 
-  return [exa, kilo, qoder, gitar, claude, openai, fund, copilot, ...useNow];
+  const jetbrains: ProgramResult = {
+    id: "jetbrains",
+    name: "JetBrains for Open Source",
+    provider: "JetBrains",
+    kind: "apply",
+    verdict: osi ? "possible" : "unlikely",
+    what: "A free All Products Pack for someone who leads a non-commercial open-source project.",
+    applyUrl: "https://www.jetbrains.com/community/opensource/",
+    applyLabel: "Apply",
+    why: osi
+      ? `${osi.name} is an OSI-licensed public repository, which is the part this check can see. JetBrains still decides. Non-commercial use is not on the public profile.`
+      : "Need a public repository with an OSI license. They also require the project to be non-commercial, which this check cannot see.",
+    bars: [bar("OSI public repository", osi ? "met" : "miss", "A project you lead", repoLine(osi))],
+  };
+
+  const password: ProgramResult = {
+    id: "1password",
+    name: "1Password for Open Source",
+    provider: "1Password",
+    kind: "apply",
+    verdict: permissive ? "possible" : "unlikely",
+    what: "A free Teams account for a permissively licensed project that is active, at least 30 days old, and not a commercial product.",
+    applyUrl: "https://github.com/1Password/for-open-source",
+    applyLabel: "Read the rules",
+    why: permissive
+      ? `${permissive.name} has a permissive license. Project age and commercial use are not visible here, so this stays possible.`
+      : "They ask for a permissive license such as MIT, Apache, or BSD.",
+    bars: [
+      bar(
+        "Permissive license",
+        permissive ? "met" : "miss",
+        "MIT, Apache, BSD, or similar",
+        repoLine(permissive ?? osi),
+      ),
+      bar("Age and commercial use", "unknown", "At least 30 days, and not a commercial product", "Not on the public profile"),
+    ],
+  };
+
+  const sentry: ProgramResult = {
+    id: "sentry",
+    name: "Sentry for Open Source",
+    provider: "Sentry",
+    kind: "apply",
+    verdict: osi ? "possible" : "unlikely",
+    what: "A large monthly quota, including their AI debugger, for a project under a friendly open-source license.",
+    applyUrl: "https://sentry.io/for/open-source/",
+    applyLabel: "Apply",
+    why: osi
+      ? `${osi.name} matches the license this check can see. Sentry still approves the sponsorship.`
+      : "Need a public repository with an OSI license.",
+    bars: [bar("OSI public repository", osi ? "met" : "miss", "A friendly open-source license", repoLine(osi))],
+  };
+
+  const browserstack: ProgramResult = {
+    id: "browserstack",
+    name: "BrowserStack for Open Source",
+    provider: "BrowserStack",
+    kind: "apply",
+    verdict: osi ? "possible" : "unlikely",
+    what: "Live, Automate, and Percy for an open-source project. Their page does not publish a star cutoff.",
+    applyUrl: "https://www.browserstack.com/open-source",
+    applyLabel: "Apply",
+    why: osi
+      ? `${osi.name} is public and OSI-licensed. BrowserStack decides. This check will not invent a popularity bar.`
+      : "Need a public repository with an OSI license.",
+    bars: [bar("OSI public repository", osi ? "met" : "miss", "An open-source project", repoLine(osi))],
+  };
+
+  return [exa, kilo, qoder, gitar, claude, openai, fund, copilot, jetbrains, password, sentry, browserstack, ...useNow];
 }
