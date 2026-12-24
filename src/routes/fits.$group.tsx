@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { catalogGroup } from "@/lib/grants/catalog";
+import { SITE, pageMeta } from "@/lib/grants/seo";
 
 export const Route = createFileRoute("/fits/$group")({
   component: GroupPage,
@@ -9,14 +10,14 @@ export const Route = createFileRoute("/fits/$group")({
     if (!group) throw notFound();
     return group;
   },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [
-          { title: `${loaderData.title} | Grant fit` },
-          { name: "description", content: loaderData.lede },
-        ]
-      : [],
-  }),
+  head: ({ loaderData }) =>
+    loaderData
+      ? pageMeta(
+          `${loaderData.title} | Grant fit`,
+          `${loaderData.lede} Updated daily with Grok.`,
+          `/fits/${loaderData.slug}`,
+        )
+      : { meta: [] },
 });
 
 function GroupPage() {
@@ -29,6 +30,8 @@ function GroupPage() {
         </p>
         <p className="poster-kicker">
           <Link to="/fits">Directory</Link>
+          <span> · updated daily with </span>
+          <a href="https://grok.com/">Grok</a>
         </p>
         <h1>{group.title}</h1>
         <p className="poster-copy">{group.lede}</p>
@@ -51,6 +54,25 @@ function GroupPage() {
             </li>
           ))}
         </ul>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Grant fit", item: `${SITE}/` },
+                { "@type": "ListItem", position: 2, name: "Directory", item: `${SITE}/fits` },
+                {
+                  "@type": "ListItem",
+                  position: 3,
+                  name: group.title,
+                  item: `${SITE}/fits/${group.slug}`,
+                },
+              ],
+            }),
+          }}
+        />
         <p className="sheet-foot">
           <Link to="/">Check a username</Link>
           <Link to="/fits">All shelves</Link>

@@ -225,7 +225,9 @@ export function Checker() {
         <p className="poster-ghost" aria-hidden="true">
           fit
         </p>
-        <p className="poster-kicker">A public-profile check</p>
+        <p className="poster-kicker">
+          Updated daily with <a href="https://grok.com/">Grok</a>
+        </p>
         <h1>Which free plans fit this account.</h1>
         <form onSubmit={onSubmit} aria-busy={pending} className="poster-form">
           <label className="sr-only" htmlFor="username">

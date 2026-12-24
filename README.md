@@ -1,16 +1,32 @@
 # Grant fit
 
+[Check a username](https://medlabib.github.io/grant-fit/) · [Directory](https://medlabib.github.io/grant-fit/fits) · [Source](https://github.com/medlabib/grant-fit)
+
+Updated daily with [Grok](https://grok.com/).
+
 Put in a GitHub username, or paste a profile link. The page reads the public profile and tells you which free AI plans for open-source work are worth a form.
 
 “Likely” means the published bar shows up on the profile. It does not mean the vendor approved you.
 
+## Shelves
+
+- [AI seats](https://medlabib.github.io/grant-fit/fits/seats) — Claude, Codex, Copilot Pro, Exa, Kilo, Qoder
+- [Review and quality](https://medlabib.github.io/grant-fit/fits/review) — Gitar, CodeRabbit, Pullfrog, SonarQube Cloud, Sentry, BrowserStack
+- [Credits and team tools](https://medlabib.github.io/grant-fit/fits/project) — JetBrains, 1Password, and project credits
+- [Free for any developer](https://medlabib.github.io/grant-fit/fits/anyone) — plans that do not ask for an open-source application
+- [The free floor](https://medlabib.github.io/grant-fit/fits/floor) — GitHub Actions, Codespaces, and other free quotas
+
 ## Programs
 
-The check scores a plan only when the published bar is visible on a public GitHub profile. That set is Claude, Codex and the Codex fund, Copilot Pro, Exa, Kilo, Qoder, Gitar, JetBrains, 1Password, Sentry, BrowserStack, CodeRabbit, Pullfrog, SonarQube Cloud, Copilot Free, and GitHub Actions on a public repository.
+The check scores a plan only when the published bar is visible on a public GitHub profile. That set is Claude for Open Source, Codex and the Codex Open Source Fund, GitHub Copilot Pro, Exa, Kilo, Qoder, Gitar, JetBrains for Open Source, 1Password for Open Source, Sentry, BrowserStack, CodeRabbit, Pullfrog, SonarQube Cloud, Copilot Free, and GitHub Actions on a public repository.
 
 The directory lists more, including free tiers and paused programs, and it refuses to invent a verdict for those.
 
-You can copy a prompt for Gemini, Grok, Claude, or ChatGPT. It asks that agent to track the forms. This site does not send them.
+You can copy a prompt for Gemini, Grok, Claude, or ChatGPT. It asks that agent to track the forms and to open the official links. This site does not send them.
+
+People find this when they want free AI for open source, a GitHub grant check, Claude or Codex for maintainers, Copilot Pro, or a developer free tier.
+
+Topics: `open-source`, `github`, `ai`, `developer-tools`, `grants`, `copilot`, `claude`, `openai`, `oss`, `free-software`, `github-pages`, `react`, `typescript`, `coding-agents`, `jetbrains`, `sentry`, `mit`, `llm`, `grok`.
 
 ## Run it locally
 

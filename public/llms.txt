@@ -1,0 +1,16 @@
+# Grant fit
+
+> Free AI and open-source plans for a GitHub username. Updated daily with Grok. A fit is not an approval.
+
+The check scores only a published bar that shows up on a public GitHub profile. It does not invent star cutoffs, quotas, or an approval.
+
+- Site: https://medlabib.github.io/grant-fit/
+- Directory: https://medlabib.github.io/grant-fit/fits
+- AI seats: https://medlabib.github.io/grant-fit/fits/seats
+- Review and quality: https://medlabib.github.io/grant-fit/fits/review
+- Credits and team tools: https://medlabib.github.io/grant-fit/fits/project
+- Free for any developer: https://medlabib.github.io/grant-fit/fits/anyone
+- The free floor: https://medlabib.github.io/grant-fit/fits/floor
+- Source: https://github.com/medlabib/grant-fit
+
+Keywords: free AI for open source, GitHub grants, Claude for Open Source, Codex for Open Source, GitHub Copilot Pro, Exa, Kilo, Qoder, JetBrains, 1Password, Sentry, BrowserStack, developer free tiers.

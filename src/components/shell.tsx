@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
+import { CATALOG } from "@/lib/grants/catalog";
 
 export function Shell({ children }: { children: ReactNode }) {
   return (
@@ -23,6 +24,20 @@ export function Shell({ children }: { children: ReactNode }) {
         </nav>
       </header>
       {children}
+      <footer className="colophon inset-safe">
+        <p>
+          Updated daily with <a href="https://grok.com/">Grok</a>. A fit is not an approval.
+        </p>
+        <nav aria-label="Shelves">
+          <Link to="/fits">Directory</Link>
+          {CATALOG.map((group) => (
+            <Link key={group.slug} to="/fits/$group" params={{ group: group.slug }}>
+              {group.title}
+            </Link>
+          ))}
+          <a href="https://github.com/medlabib/grant-fit">GitHub</a>
+        </nav>
+      </footer>
     </div>
   );
 }

@@ -748,6 +748,34 @@
   font-weight: 560;
 }
 
+.colophon {
+  width: min(76rem, 100%);
+  margin-inline: auto;
+  padding-top: 0.5rem;
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  color: #cbbba6;
+}
+
+.colophon p {
+  margin: 0;
+}
+
+.colophon nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.85rem;
+  margin-top: 0.2rem;
+}
+
+.colophon a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: #f6f1e8;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
