@@ -48,13 +48,6 @@ const VERDICT_CLASS: Record<Verdict, string> = {
   ready: "bg-info-bg text-info",
 };
 
-const EDGE: Record<Verdict, string> = {
-  likely: "border-ok",
-  possible: "border-mid",
-  unlikely: "border-no",
-  ready: "border-info",
-};
-
 const STATUS_MARK: Record<Bar["status"], string> = {
   met: "Met",
   miss: "Miss",
@@ -101,7 +94,7 @@ function Pill({ verdict }: { verdict: Verdict }) {
           ? "Ready"
           : "Unlikely";
   return (
-    <span className={`inline-flex items-center px-2 py-1 text-sm font-medium ${VERDICT_CLASS[verdict]}`}>
+    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-sm font-medium ${VERDICT_CLASS[verdict]}`}>
       {label}
     </span>
   );
@@ -110,14 +103,14 @@ function Pill({ verdict }: { verdict: Verdict }) {
 function ProgramCard({ program }: { program: ProgramResult }) {
   const open = program.verdict === "likely" || program.verdict === "possible";
   return (
-    <article className={`border-l-4 bg-surface px-4 py-4 ${EDGE[program.verdict]}`}>
+    <article className="border-t border-line py-5">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h3 className="text-xl font-medium text-fg">{program.name}</h3>
+        <h3 className="font-display text-2xl font-medium text-fg">{program.name}</h3>
         <Pill verdict={program.verdict} />
       </div>
       <p className="mt-1 text-sm text-muted">{program.provider}</p>
-      <p className="mt-3 text-fg">{program.what}</p>
-      <p className="mt-2 text-muted">{program.why}</p>
+      <p className="mt-3 max-w-2xl text-fg">{program.what}</p>
+      <p className="mt-2 max-w-2xl text-muted">{program.why}</p>
       <details className="mt-3" open={open}>
         <summary className="text-sm font-medium text-fg">How this was scored</summary>
         <ul className="mt-2">
@@ -137,7 +130,7 @@ function ProgramCard({ program }: { program: ProgramResult }) {
         href={program.applyUrl}
         target="_blank"
         rel="noreferrer"
-        className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg"
+        className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-pine underline decoration-pine/30 underline-offset-4 hover:decoration-pine"
       >
         {program.applyLabel}
       </a>
@@ -174,16 +167,16 @@ function AgentHandoff({ report }: { report: Report }) {
   }
 
   return (
-    <section className="bg-surface px-4 py-4">
-      <h2 className="text-2xl font-medium">Hand this to your agent</h2>
-      <p className="mt-2 max-w-2xl text-muted">
+    <section className="border-t border-line pt-8">
+      <h2 className="font-display text-3xl font-medium">Hand this to your agent</h2>
+      <p className="mt-2 max-w-xl text-muted">
         The prompt asks your agent to keep a checklist and draft only the forms these numbers support. It does not send anything.
       </p>
-      <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+      <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
         <button
           type="button"
           onClick={copyOnly}
-          className="inline-flex min-h-11 items-center justify-center bg-band px-4 text-sm font-medium text-band-fg hover:bg-band-hover"
+          className="inline-flex min-h-11 items-center justify-center rounded-md bg-pine px-4 text-sm font-medium text-on-pine hover:bg-pine-hover disabled:opacity-50"
         >
           {copied ? "Copied" : "Copy prompt"}
         </button>
@@ -192,7 +185,7 @@ function AgentHandoff({ report }: { report: Report }) {
             key={agent.id}
             type="button"
             onClick={() => handOff(agent.href)}
-            className="inline-flex min-h-11 items-center justify-center border border-line-strong bg-surface px-4 text-sm font-medium text-fg hover:bg-inset"
+            className="inline-flex min-h-11 items-center justify-center rounded-md bg-surface px-4 text-sm font-medium text-fg ring-1 ring-line hover:bg-bg"
           >
             {agent.label}
           </button>
@@ -205,7 +198,7 @@ function AgentHandoff({ report }: { report: Report }) {
         readOnly
         value={prompt}
         rows={8}
-        className="mt-4 w-full resize-y border border-line bg-inset p-3 font-mono text-xs leading-normal text-fg"
+        className="mt-4 w-full resize-y rounded-md bg-surface p-3 font-mono text-xs leading-normal text-fg ring-1 ring-line"
         aria-label="Agent prompt"
       />
     </section>
@@ -261,62 +254,61 @@ export function Checker() {
       >
         Skip to result
       </a>
-      <header className="bg-band text-band-fg">
-        <div className="inset-safe mx-auto w-full max-w-3xl py-8 sm:py-12">
-          <h1>
-            <img
-              src={`${assetBase}logo-on-dark.svg`}
-              alt="Grant fit"
-              width={254}
-              height={64}
-              className="h-16 w-auto sm:h-20"
-            />
-          </h1>
-          <p className="mt-4 max-w-xl text-xl text-band-fg">Which free AI plans a GitHub account can get.</p>
-          <form onSubmit={onSubmit} aria-busy={pending} className="mt-6 flex flex-col gap-2 sm:flex-row">
-            <label className="sr-only" htmlFor="username">
-              GitHub username
-            </label>
-            <input
-              ref={inputRef}
-              id="username"
-              name="username"
-              defaultValue=""
-              required
-              autoComplete="off"
-              autoCapitalize="off"
-              autoCorrect="off"
-              spellCheck={false}
-              enterKeyHint="search"
-              placeholder="octocat or github.com/…"
-              className="min-h-11 w-full border border-line bg-surface px-3 text-fg"
-            />
-            <button
-              type="submit"
-              disabled={pending}
-              className="inline-flex min-h-11 items-center justify-center bg-accent px-5 text-sm font-medium text-accent-fg hover:bg-inset disabled:opacity-50"
-            >
-              {pending ? "Checking…" : "Check"}
-            </button>
-          </form>
-          {error ? (
-            <p
-              ref={errorRef}
-              tabIndex={-1}
-              className="mt-3 max-w-xl bg-no-bg px-3 py-3 text-sm text-no outline-none"
-              role="alert"
-            >
-              {error}
-            </p>
-          ) : (
-            <p className="mt-3 max-w-xl text-sm text-band-fg">
-              Rules as of 24 Dec 2026. A fit is not an approval. Downloads, dependents, and foundation roles are not on the public profile.
-            </p>
-          )}
+      <header className="inset-safe mx-auto w-full max-w-2xl pb-2 pt-8 sm:pt-14">
+        <div className="flex items-center gap-3">
+          <img src={`${assetBase}logo.svg`} alt="" width={36} height={36} className="size-9" />
+          <p className="font-display text-lg font-medium tracking-tight">Grant fit</p>
         </div>
+        <h1 className="mt-8 max-w-xl font-display text-5xl font-medium leading-[0.95] sm:text-6xl">
+          Which free AI plans a GitHub account can get.
+        </h1>
+        <form
+          onSubmit={onSubmit}
+          aria-busy={pending}
+          className="mt-8 flex flex-col gap-2 sm:flex-row sm:items-center sm:rounded-lg sm:bg-surface sm:p-1.5 sm:ring-1 sm:ring-line"
+        >
+          <label className="sr-only" htmlFor="username">
+            GitHub username
+          </label>
+          <input
+            ref={inputRef}
+            id="username"
+            name="username"
+            defaultValue=""
+            required
+            autoComplete="off"
+            autoCapitalize="off"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="search"
+            placeholder="octocat or github.com/…"
+            className="h-12 w-full rounded-md bg-surface px-4 text-fg ring-1 ring-line sm:h-11 sm:bg-transparent sm:ring-0"
+          />
+          <button
+            type="submit"
+            disabled={pending}
+            className="inline-flex h-12 items-center justify-center rounded-md bg-pine px-5 text-sm font-medium text-on-pine hover:bg-pine-hover disabled:opacity-50 sm:h-11"
+          >
+            {pending ? "Checking…" : "Check"}
+          </button>
+        </form>
+        {error ? (
+          <p
+            ref={errorRef}
+            tabIndex={-1}
+            className="mt-3 rounded-md bg-no-bg px-3 py-3 text-sm text-no outline-none"
+            role="alert"
+          >
+            {error}
+          </p>
+        ) : (
+          <p className="mt-4 max-w-xl text-sm text-muted">
+            Rules as of 24 Dec 2026. A fit is not an approval. Downloads, dependents, and foundation roles are not on the public profile.
+          </p>
+        )}
       </header>
 
-      <main id="result" className="inset-safe mx-auto w-full max-w-3xl py-8">
+      <main id="result" className="inset-safe mx-auto w-full max-w-2xl py-10">
         {pending ? (
           <p className="text-muted" role="status">
             Reading public repositories, licenses, and merged pull requests…
@@ -325,11 +317,11 @@ export function Checker() {
 
         {!report && !pending ? (
           <section>
-            <h2 className="text-2xl font-medium">What gets scored</h2>
-            <dl className="mt-4 border-b border-line">
+            <h2 className="font-display text-3xl font-medium">What gets scored</h2>
+            <dl className="mt-6 flex flex-col gap-5">
               {OFFERS.map(([title, line]) => (
-                <div key={title} className="grid gap-1 border-t border-line py-3 sm:grid-cols-[13rem_1fr] sm:gap-4">
-                  <dt className="font-medium text-fg">{title}</dt>
+                <div key={title} className="grid gap-1 sm:grid-cols-[14rem_1fr] sm:gap-6">
+                  <dt className="font-display text-lg font-medium text-fg">{title}</dt>
                   <dd className="text-muted">{line}</dd>
                 </div>
               ))}
@@ -340,7 +332,7 @@ export function Checker() {
         {facts && report ? (
           <div className="flex flex-col gap-8">
             <div>
-              <h2 ref={answerRef} tabIndex={-1} className="text-2xl font-medium text-fg">
+              <h2 ref={answerRef} tabIndex={-1} className="font-display text-3xl font-medium text-fg">
                 {answerLine(report)}
               </h2>
               <p className="mt-2 text-sm text-muted">
@@ -348,21 +340,12 @@ export function Checker() {
               </p>
             </div>
 
-            <section className="bg-surface px-4 py-4">
+            <section>
               <div className="flex items-start gap-4">
-                <img
-                  src={facts.avatarUrl}
-                  alt=""
-                  width={56}
-                  height={56}
-                  className="size-14"
-                />
+                <img src={facts.avatarUrl} alt="" width={56} height={56} className="size-14 rounded-full" />
                 <div className="min-w-0">
-                  <h3 className="text-2xl font-medium">
-                    <a
-                      href={facts.htmlUrl}
-                      className="underline decoration-line-strong underline-offset-4 hover:decoration-fg"
-                    >
+                  <h3 className="font-display text-2xl font-medium">
+                    <a href={facts.htmlUrl} className="underline decoration-line underline-offset-4 hover:decoration-fg">
                       {facts.name ?? facts.login}
                     </a>
                   </h3>
@@ -372,7 +355,7 @@ export function Checker() {
                   {facts.bio ? <p className="mt-2 break-words text-muted">{facts.bio}</p> : null}
                 </div>
               </div>
-              <dl className="mt-4 grid grid-cols-2 gap-px bg-line sm:grid-cols-4">
+              <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-4">
                 {[
                   ["Account", `${facts.accountYears.toFixed(1)} years`],
                   ["Owned repos", COUNT.format(facts.ownCount)],
@@ -382,9 +365,9 @@ export function Checker() {
                     facts.externalMerged12 == null ? "Unknown" : COUNT.format(facts.externalMerged12),
                   ],
                 ].map(([label, value]) => (
-                  <div key={label} className="bg-surface px-3 py-2">
+                  <div key={label}>
                     <dt className="text-sm text-subtle">{label}</dt>
-                    <dd className="mt-1 text-lg font-medium text-fg tabular-nums">{value}</dd>
+                    <dd className="mt-1 font-display text-2xl font-medium text-fg tabular-nums">{value}</dd>
                   </div>
                 ))}
               </dl>
@@ -393,7 +376,7 @@ export function Checker() {
                   Repo this check would cite:{" "}
                   <a
                     href={cite.url}
-                    className="font-medium text-fg underline decoration-line-strong underline-offset-4"
+                    className="font-medium text-fg underline decoration-line underline-offset-4"
                   >
                     {cite.name}
                   </a>{" "}
@@ -411,12 +394,12 @@ export function Checker() {
                 </p>
               ) : null}
               {facts.externalPrs.length > 0 ? (
-                <ul className="mt-3 border-t border-line">
+                <ul className="mt-4 flex flex-col gap-3">
                   {facts.externalPrs.slice(0, 4).map((pr) => (
-                    <li key={pr.url} className="border-b border-line py-2 text-sm">
+                    <li key={pr.url} className="text-sm">
                       <a
                         href={pr.url}
-                        className="font-medium text-fg underline decoration-line-strong underline-offset-4"
+                        className="font-medium text-fg underline decoration-line underline-offset-4"
                       >
                         {pr.repo}
                       </a>
@@ -433,7 +416,7 @@ export function Checker() {
               return (
                 <section key={group.verdict} className="flex flex-col gap-3">
                   <div>
-                    <h2 className="text-2xl font-medium">
+                    <h2 className="font-display text-3xl font-medium">
                       {group.title}
                       <span className="ml-2 text-muted tabular-nums">{items.length}</span>
                     </h2>
@@ -450,13 +433,10 @@ export function Checker() {
           </div>
         ) : null}
       </main>
-      <footer className="inset-safe mx-auto w-full max-w-3xl pb-10 text-sm text-subtle">
+      <footer className="inset-safe mx-auto w-full max-w-2xl pb-12 text-sm text-subtle">
         <p>
           The check runs in your browser against the public GitHub API.{" "}
-          <a
-            href="https://github.com/medlabib/grant-fit"
-            className="text-fg underline decoration-line-strong underline-offset-4"
-          >
+          <a href="https://github.com/medlabib/grant-fit" className="text-fg underline decoration-line underline-offset-4">
             Source
           </a>
           .

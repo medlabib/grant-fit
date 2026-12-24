@@ -17,7 +17,7 @@ export const Route = createRootRoute({
         content:
           "Check a GitHub username against free AI plans for open-source developers. Likely, possible, or unlikely, with the numbers.",
       },
-      { name: "theme-color", content: "#102033" },
+      { name: "theme-color", content: "#f3f4ef" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -26,7 +26,7 @@ export const Route = createRootRoute({
       { rel: "stylesheet", href: appCss },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,520;12..96,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap",
       },
       ...(pages
         ? [{ rel: "canonical", href: "https://medlabib.github.io/grant-fit/" }]
