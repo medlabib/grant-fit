@@ -53,7 +53,7 @@ function pageHtml(page) {
   html = upsertMeta(html, "property", "og:image", `${SITE}/og.jpg`);
   html = upsertMeta(html, "property", "og:image:width", "1200");
   html = upsertMeta(html, "property", "og:image:height", "630");
-  html = upsertMeta(html, "property", "og:image:alt", "Grant fit. Free AI plans for a GitHub username. Updated daily with Grok.");
+  html = upsertMeta(html, "property", "og:image:alt", "Grant fit. Free AI plans for a GitHub username.");
   html = upsertMeta(html, "name", "twitter:card", "summary_large_image");
   html = upsertMeta(html, "name", "twitter:title", page.title);
   html = upsertMeta(html, "name", "twitter:description", page.description);

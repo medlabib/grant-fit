@@ -502,7 +502,7 @@ export function evaluate(facts: Facts): ProgramResult[] {
     applyUrl: "https://www.browserstack.com/open-source",
     applyLabel: "Apply",
     why: osi
-      ? `${osi.name} is public and OSI-licensed. BrowserStack decides. This check will not invent a popularity bar.`
+      ? `${osi.name} is public and OSI-licensed. BrowserStack decides.`
       : "Need a public repository with an OSI license.",
     bars: [bar("OSI public repository", osi ? "met" : "miss", "An open-source project", repoLine(osi))],
   };

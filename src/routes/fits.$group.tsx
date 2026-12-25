@@ -14,7 +14,7 @@ export const Route = createFileRoute("/fits/$group")({
     loaderData
       ? pageMeta(
           `${loaderData.title} | Grant fit`,
-          `${loaderData.lede} Updated daily with Grok.`,
+          `${loaderData.lede}`,
           `/fits/${loaderData.slug}`,
         )
       : { meta: [] },
@@ -30,8 +30,6 @@ function GroupPage() {
         </p>
         <p className="poster-kicker">
           <Link to="/fits">Directory</Link>
-          <span> · updated daily with </span>
-          <a href="https://grok.com/">Grok</a>
         </p>
         <h1>{group.title}</h1>
         <p className="poster-copy">{group.lede}</p>

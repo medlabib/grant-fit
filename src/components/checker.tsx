@@ -149,7 +149,7 @@ async function shareImage(report: Report, line: string) {
   ctx.fillRect(0, 0, 1200, 630);
   ctx.fillStyle = "#d9230f";
   ctx.font = "italic 34px Fraunces, serif";
-  ctx.fillText("Updated daily with Grok", 72, 92);
+  ctx.fillText("Grant fit", 72, 92);
   ctx.fillStyle = "#f6f1e8";
   ctx.font = "italic 76px Fraunces, serif";
   ctx.fillText(`@${report.facts.login}`, 72, 200);
@@ -256,9 +256,9 @@ function AgentHandoff({ report }: { report: Report }) {
 
   return (
     <section className="border-t border-line pt-8">
-      <h2 className="font-display text-3xl font-medium">Hand this to your agent</h2>
+      <h2 className="font-display text-3xl font-medium">Copy this for your agent</h2>
       <p className="mt-2 max-w-xl text-muted">
-        The prompt asks your agent to keep a checklist and draft only the forms these numbers support. It does not send anything.
+        The prompt keeps a checklist and drafts only from these numbers. This page does not send it.
       </p>
       <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
         <button
@@ -345,9 +345,7 @@ export function Checker() {
         <p className="poster-ghost" aria-hidden="true">
           fit
         </p>
-        <p className="poster-kicker">
-          Updated daily with <a href="https://grok.com/">Grok</a>
-        </p>
+        <p className="poster-kicker">Public profile</p>
         <h1>Which free plans fit this account.</h1>
         <form onSubmit={onSubmit} aria-busy={pending} className="poster-form">
           <label className="sr-only" htmlFor="username">
@@ -387,7 +385,7 @@ export function Checker() {
           </p>
         ) : (
           <p className="poster-note">
-            {SCORED_TOTAL} plans are scored from the public profile. A fit is not an approval. The other shelves are real offers this check will not guess.
+            {SCORED_TOTAL} plans are scored from the public profile. A fit is not an approval. The other shelves list offers this page cannot score.
           </p>
         )}
       </section>

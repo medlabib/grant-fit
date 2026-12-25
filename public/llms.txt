@@ -1,6 +1,6 @@
 # Grant fit
 
-> Free AI and open-source plans for a GitHub username. Updated daily with Grok. A fit is not an approval.
+> Free AI and open-source plans for a GitHub username. A fit is not an approval.
 
 The check scores only a published bar that shows up on a public GitHub profile. It does not invent star cutoffs, quotas, or an approval.
 

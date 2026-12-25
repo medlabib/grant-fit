@@ -5,12 +5,12 @@ export const SITE = "https://medlabib.github.io/grant-fit";
 export const HOME_TITLE = "Free AI plans for a GitHub username | Grant fit";
 
 export const HOME_DESCRIPTION =
-  "Check a GitHub username against free AI and open-source developer plans. Likely, possible, unlikely, or ready, with the numbers. Updated daily with Grok.";
+  "Check a GitHub username against free AI and open-source plans. The result is likely, possible, unlikely, or ready, with the numbers behind it.";
 
 export const DIRECTORY_TITLE = "Free AI plans for developers | Grant fit";
 
 export const DIRECTORY_DESCRIPTION =
-  "A directory of free AI seats, review tools, project credits, and plans any developer can use. The GitHub check scores only what a public profile can prove. Updated daily with Grok.";
+  "Free AI seats, review tools, project credits, and plans any developer can use. The GitHub check scores only what a public profile can show.";
 
 export const KEYWORDS = [
   "Grant fit",
@@ -25,7 +25,6 @@ export const KEYWORDS = [
   "Qoder",
   "JetBrains for Open Source",
   "developer free tiers",
-  "updated daily with Grok",
 ].join(", ");
 
 export type StaticPage = {
@@ -40,7 +39,7 @@ export const STATIC_PAGES: StaticPage[] = [
   ...CATALOG.map((group) => ({
     path: `/fits/${group.slug}`,
     title: `${group.title} | Grant fit`,
-    description: `${group.lede} Updated daily with Grok.`,
+    description: group.lede,
   })),
 ];
 

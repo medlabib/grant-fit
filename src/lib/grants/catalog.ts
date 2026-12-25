@@ -17,7 +17,7 @@ export const CATALOG: CatalogGroup[] = [
   {
     slug: "seats",
     title: "AI seats",
-    lede: "Plans a person applies for. The check scores these from the public GitHub profile and does not invent a cutoff.",
+    lede: "Plans you apply for. Scored from the public GitHub profile, and only where the vendor published a number.",
     items: [
       {
         name: "Claude for Open Source",
@@ -136,7 +136,7 @@ export const CATALOG: CatalogGroup[] = [
   {
     slug: "project",
     title: "Credits and team tools",
-    lede: "These are for the project. GitHub cannot show commercial use, team role, or a private application, so the check does not pretend to.",
+    lede: "For the project. Commercial use, your role on the team, and a private application are not on GitHub, so those parts stay unscored.",
     items: [
       {
         name: "JetBrains for Open Source",
@@ -157,7 +157,7 @@ export const CATALOG: CatalogGroup[] = [
         what: "Credits for open-source projects, tiered by them.",
         href: "https://www.digitalocean.com/open-source/credits-for-projects",
         scored: false,
-        note: "Not scored. Their tiers change, and this check will not guess one.",
+        note: "Not scored. Their tiers change.",
       },
       {
         name: "Cloudflare Project Alexandria",
@@ -199,7 +199,7 @@ export const CATALOG: CatalogGroup[] = [
   {
     slug: "anyone",
     title: "Free for any developer",
-    lede: "No open-source application. Limits are the vendor's, and several of them are unpublished.",
+    lede: "No open-source form. The vendor sets the limit, and some limits are unpublished.",
     items: [
       {
         name: "GitHub Copilot Free",
@@ -276,7 +276,7 @@ export const CATALOG: CatalogGroup[] = [
   {
     slug: "floor",
     title: "The free floor",
-    lede: "Quotas a developer can use without an open-source application. When a number moves, this page points at the vendor instead of freezing it.",
+    lede: "Quotas you can use with no open-source form. If a number changes, use the vendor's page.",
     items: [
       {
         name: "GitHub Actions",

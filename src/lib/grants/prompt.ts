@@ -41,7 +41,7 @@ This check is from Grant fit.
 - Site: https://medlabib.github.io/grant-fit/
 - Directory: https://medlabib.github.io/grant-fit/fits
 - Source: https://github.com/medlabib/grant-fit
-The rules on that site are updated daily with Grok. Open each official link before you draft. If this prompt and the site disagree, trust the site.
+The rules live on that site. Open each official link before you draft. If this prompt and the site disagree, trust the site.
 
 Facts
 - Profile: ${facts.htmlUrl}
@@ -61,7 +61,7 @@ Rules for the task
 - Draft the application answers from these facts only. If a number is missing, write "not verified" instead of guessing.
 - Lead with the best repo above. Do not lead with drive-by pull requests.
 - After I tell you a form was sent, mark that item submitted.
-- The site is updated daily with Grok. Rerun this username there before sending a form that has been sitting.
+- Rerun this username on the site before sending a form that has been sitting.
 
 ${section("Submit", submit)}
 ${section("Do not spend time on", skip)}

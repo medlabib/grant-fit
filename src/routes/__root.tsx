@@ -90,8 +90,7 @@ export const Route = createRootRoute({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
         <noscript>
           <p>
-            Grant fit checks a GitHub username against free AI and open-source plans. Updated daily with Grok. A fit
-            is not an approval.
+            Grant fit checks a GitHub username against free AI and open-source plans. A fit is not an approval.
           </p>
           <ul>
             <li>

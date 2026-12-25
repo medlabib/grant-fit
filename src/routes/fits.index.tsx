@@ -15,12 +15,10 @@ function Directory() {
         <p className="poster-ghost" aria-hidden="true">
           fit
         </p>
-        <p className="poster-kicker">
-          Directory · updated daily with <a href="https://grok.com/">Grok</a>
-        </p>
-        <h1>More than the check can prove.</h1>
+        <p className="poster-kicker">Five shelves</p>
+        <h1>Plans this check does not score.</h1>
         <p className="poster-copy">
-          Five shelves. Scored plans use the public GitHub profile. The rest are real offers whose rules are not visible there, so this site will not invent a verdict.
+          The scored plans use the public GitHub profile. The rest have rules that profile cannot show, so they stay listed, without a verdict.
         </p>
       </section>
       <div className="sheet inset-safe">
